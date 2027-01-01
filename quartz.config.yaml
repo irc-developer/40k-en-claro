@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+configuration:
+  pageTitle: 40K en claro
+  pageTitleSuffix: " · 40K en claro"
+  locale: es-ES
+  baseUrl: irc-developer.github.io/40k-en-claro
+  enableSPA: false
+  enablePopovers: false
+  prefetch: off
+  analytics: null
+  ignorePatterns:
+    - "**/.obsidian/**"
+    - "**/private/**"
+    - "**/templates/**"
+    - "**/giscus/**"
+  publishAssets: referenced
+  drafts:
+    publish: false
+  links:
+    markdownLinkResolution: relative
+    openLinksInNewTab: false
+    externalLinkIcon: false
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: false
+  fonts:
+    enabled: false
+  theme:
+    fontOrigin: local
+    typography:
+      header: Source Sans 3
+      body: Source Sans 3
+      code: Consolas
+    colors:
+      lightMode:
+        light: "#fbf8f2"
+        lightgray: "#d8cbc1"
+        gray: "#655954"
+        darkgray: "#342924"
+        dark: "#261c18"
+        secondary: "#782f43"
+        tertiary: "#582130"
+        highlight: "#f3e7e8"
+        textHighlight: "#f2df9e"
+      darkMode:
+        light: "#21191c"
+        lightgray: "#614b52"
+        gray: "#c2afad"
+        darkgray: "#eee1da"
+        dark: "#fff3ea"
+        secondary: "#ffb8cb"
+        tertiary: "#ffcfdb"
+        highlight: "#392830"
+        textHighlight: "#66463a"
+
+plugins:
+  - source: "@quartz-community/explicit-publish"
+    enabled: true
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: header
+      priority: 30
+
+layout:
+  byPageType:
+    content:
+      template: editorial
+    "404":
+      template: editorial
+      positions:
+        beforeBody: []
